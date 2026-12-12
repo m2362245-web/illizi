@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>دليل مطاعم إليزي</title>
+<meta name="theme-color" content="#1b2a5c">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;800&display=swap">
+<style>
+:root{--bg:#f3f1ec;--surface:#fff;--ink:#1b2340;--muted:#5b6380;--line:#dcd8cd;--indigo:#1b2a5c;--on-indigo:#f6f3ea;--gold:#c98a1b;--btn:#1b2a5c;--btn-ink:#fff;--ok:#1d7a46;--no:#a33a2f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10142a;--surface:#1a2040;--ink:#eef0f8;--muted:#a3abc9;--line:#2c3460;--indigo:#0a0e22;--on-indigo:#f1e9d2;--gold:#e0a63a;--btn:#e0a63a;--btn-ink:#10142a;--ok:#5fcf8e;--no:#ff8f82}}
+:root[data-theme="dark"]{--bg:#10142a;--surface:#1a2040;--ink:#eef0f8;--muted:#a3abc9;--line:#2c3460;--indigo:#0a0e22;--on-indigo:#f1e9d2;--gold:#e0a63a;--btn:#e0a63a;--btn-ink:#10142a;--ok:#5fcf8e;--no:#ff8f82}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Tajawal",system-ui,sans-serif;line-height:1.6;font-size:17px}
+header{background:var(--indigo);color:var(--on-indigo);padding:24px 18px 18px;border-bottom:4px solid var(--gold)}
+.w{max-width:640px;margin:0 auto}
+h1{margin:0 0 12px;font-size:30px;font-weight:800;line-height:1.2}
+input{width:100%;padding:12px 14px;border-radius:8px;border:2px solid transparent;font:inherit;background:var(--surface);color:var(--ink)}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.chips{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.chip{padding:8px 16px;border-radius:20px;border:2px solid var(--on-indigo);background:transparent;color:var(--on-indigo);font:inherit;font-weight:500;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#10142a;font-weight:800}
+main{padding:16px 18px 30px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:12px}
+.top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.card b{font-size:20px;font-weight:800}
+.sub{color:var(--muted);font-size:15px;margin:2px 0 10px}
+.rate{color:var(--gold);font-weight:800}
+.st{font-weight:800;font-size:15px}
+.st.ok{color:var(--ok)}.st.no{color:var(--no)}.st.un{color:var(--muted);font-weight:500}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.btn{padding:9px 16px;border-radius:8px;background:var(--btn);color:var(--btn-ink);font:inherit;font-weight:800;text-decoration:none;border:0;cursor:pointer}
+.btn.alt{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.fav{background:transparent;border:0;font-size:26px;line-height:1;cursor:pointer;color:var(--gold);padding:4px}
+.empty{text-align:center;color:var(--muted);padding:30px 0}
+footer{color:var(--muted);font-size:14px;padding:0 18px 28px}
+</style>
+</head>
+<body>
+<header><div class="w"><h1>مطاعم إليزي</h1>
+<input id="q" type="search" placeholder="ابحث باسم المطعم" aria-label="بحث">
+<div class="chips" id="chips"></div></div></header>
+<main><div class="w" id="list"></div></main>
+<footer><div class="w">الساعات والتقييمات من خرائط جوجل، وقد تتغير. الوقت بتوقيت الجزائر.</div></footer>
+<script>
+var R=[
+{n:"- و1ن - Pizza",r:5.0,c:5,d:{0:[630,1380],1:[630,1380],2:[630,1380],3:[630,1380],4:[630,1380],5:[960,1380],6:[630,1380]},t:"10:30 – 23:00، الجمعة من 16:00",p:"+213654937800",m:"ChIJU_bbPgDhMBIRZ1RsMkWaKT8"},
+{n:"Pizza chez loutfi - Houssem",r:5.0,c:5,d:{0:[600,1320],1:[600,1320],2:[600,1320],3:[600,1320],4:[600,1320],5:[1020,1320],6:[600,1320]},t:"10:00 – 22:00، الجمعة من 17:00",p:"+213671291933",m:"ChIJCX_dc8nhMBIRo3qh96243Jo"},
+{n:"Pizzeria Chlef Cher Hakim",r:4.1,c:12,p:"+213559913026",m:"ChIJOd_i45jhMBIRLPdblRKf470"},
+{n:"Pizza",r:5.0,c:1,m:"ChIJJ01yYwDhMBIRJmI5Z6uSXBo"},
+{n:"ASOULA food",r:5.0,c:2,m:"ChIJJ2hDQQDhMBIRlhiaIPiHwmo"},
+{n:"مقهى الطاسيلي Cafe Tassili",r:4.9,c:9,m:"ChIJYSB_dijgMBIRu1frdIn2gec"},
+{n:"شكيب مقهى",r:4.4,c:8,m:"ChIJq92sczLhMBIR5I6AfNmH7qo"},
+{n:"Café de Boulevard",r:4.4,c:35,d:{0:[315,1215],1:[315,1215],2:[315,1215],3:[315,1215],4:[315,1215],5:null,6:[315,1215]},t:"5:15 صباحًا – 8:15 مساءً، مغلق الجمعة",m:"ChIJrXAJiS7gMBIRJr6Kk_DuP-g"},
+{n:"Otahs hotel",r:4.5,c:6,m:"ChIJP2m5LJLhMBIRaH_KfMreyoc"},
+{n:"O'Crust & Cup",r:5.0,c:2,m:"9172539300300504461"},
+{n:"مطعم الكرامة",r:4.6,c:18,m:"2553542653000074381"},
+{n:"مقهى ومطعم المجاهد",r:4.5,c:13,all:1,t:"مفتوح 24 ساعة",m:"12044306213262522093"},
+{n:"مطعم العمري",r:4.4,c:17,all:1,t:"مفتوح 24 ساعة",p:"+213666399606",m:"3602475835240993516"},
+{n:"Le petit prince",r:4.4,c:8,d:{0:[510,1290],1:[510,1290],2:[510,1290],3:[510,1290],4:[510,1290],5:null,6:[480,1290]},t:"8:30 – 21:30، مغلق الجمعة",m:"734211043259577917"},
+{n:"مطعم بالإحسان (باطروش)",r:3.8,c:13,p:"+213654799133",m:"2537339951120611320"}
+];
+var F={},mode="all",box=document.getElementById("list");
+try{F=JSON.parse(localStorage.getItem("fav")||"{}")}catch(x){F={}}
+function save(){try{localStorage.setItem("fav",JSON.stringify(F))}catch(x){}}
+function now(){var o={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6},d=0,t=0;
+  new Intl.DateTimeFormat("en-US",{timeZone:"Africa/Algiers",weekday:"short",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date()).forEach(function(p){
+    if(p.type==="weekday")d=o[p.value];if(p.type==="hour")t+=p.value*60;if(p.type==="minute")t+=+p.value});
+  return{d:d,t:t}}
+function open_(x,n){if(x.all)return true;if(!x.d)return null;var h=x.d[n.d];return h?(n.t>=h[0]&&n.t<h[1]):false}
+function lk(m){return m.indexOf("ChIJ")===0?"https://www.google.com/maps/place/?q=place_id:"+m:"https://maps.google.com/?cid="+m}
+function e(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function draw(){
+  var n=now(),q=document.getElementById("q").value.trim().toLowerCase();
+  var L=R.slice().sort(function(a,b){return b.r-a.r||b.c-a.c}).filter(function(x){
+    if(q&&x.n.toLowerCase().indexOf(q)<0)return false;
+    if(mode==="open")return open_(x,n)===true;
+    if(mode==="fav")return !!F[x.m];return true});
+  box.innerHTML=L.length?L.map(function(x){
+    var o=open_(x,n),s=o===null?'<span class="st un">الساعات غير معروفة</span>':o?'<span class="st ok">مفتوح الآن</span>':'<span class="st no">مغلق الآن</span>';
+    return '<div class="card"><div class="top"><div><b>'+e(x.n)+'</b><div class="sub"><span class="rate">'+x.r.toFixed(1)+'</span> ('+x.c+' تقييمًا) · '+s+(x.t?' · '+e(x.t):'')+'</div></div>'+
+    '<button class="fav" data-m="'+x.m+'" aria-label="'+(F[x.m]?'إزالة من المفضلة':'إضافة إلى المفضلة')+'">'+(F[x.m]?'★':'☆')+'</button></div>'+
+    '<div class="acts">'+(x.p?'<a class="btn" href="tel:'+x.p+'">اتصل</a>':'')+'<a class="btn alt" target="_blank" rel="noopener" href="'+lk(x.m)+'">الخريطة</a></div></div>'}).join(""):
+    '<p class="empty">'+(mode==="fav"?'لم تحفظ أي مطعم بعد. اضغط ☆ بجانب المطعم لحفظه.':'لا توجد نتائج.')+'</p>'}
+var C=[["all","الكل"],["open","مفتوح الآن"],["fav","المفضلة"]],cb=document.getElementById("chips");
+cb.innerHTML=C.map(function(c){return '<button class="chip" data-k="'+c[0]+'" aria-pressed="'+(c[0]===mode)+'">'+c[1]+'</button>'}).join("");
+cb.addEventListener("click",function(ev){var k=ev.target.getAttribute("data-k");if(!k)return;mode=k;
+  [].forEach.call(cb.children,function(b){b.setAttribute("aria-pressed",b.getAttribute("data-k")===mode)});draw()});
+box.addEventListener("click",function(ev){var m=ev.target.getAttribute("data-m");if(!m)return;
+  if(F[m])delete F[m];else F[m]=1;save();draw()});
+document.getElementById("q").addEventListener("input",draw);
+draw();setInterval(draw,60000);
+if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}
+</script>
+</body>
+</html>
